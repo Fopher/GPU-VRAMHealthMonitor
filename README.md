@@ -1,8 +1,8 @@
-# GPU VRAM Health Monitor
+# GPU-VRAM Health Monitor
 
 Lightweight Windows GPU VRAM monitor, per-process usage viewer, and optional background alert watchdog built with native PowerShell and WinForms. Zero external dependencies.
 
-![GPU VRAM Health Monitor demo screenshot](docs/screenshot.png)
+![GPU-VRAM Health Monitor demo screenshot](docs/screenshot.png)
 
 ## Features
 
@@ -25,21 +25,21 @@ Lightweight Windows GPU VRAM monitor, per-process usage viewer, and optional bac
 Run the GUI directly without installing anything:
 
 ```powershell
-Set-Location "<path-to>\GPU-VRAM-Health-Monitor"
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\GpuVramHealth.ps1
 ```
 
 Print a one-shot text report in the terminal:
 
 ```powershell
-Set-Location "<path-to>\GPU-VRAM-Health-Monitor"
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\GpuVramHealth.ps1 -DryRun
 ```
 
 Preview the UI with synthetic demo data (no GPU query required):
 
 ```powershell
-Set-Location "<path-to>\GPU-VRAM-Health-Monitor"
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\GpuVramHealth.ps1 -DemoMode
 ```
 
@@ -48,7 +48,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\GpuVramHealth.ps1 -Dem
 Use `Setup-GpuVramHealth.ps1` to create a hidden-console Desktop shortcut and register the optional 5-minute watchdog task (`GpuVramHealthMonitor-Watchdog`):
 
 ```powershell
-Set-Location "<path-to>\GPU-VRAM-Health-Monitor"
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup-GpuVramHealth.ps1 -All
 ```
 
@@ -87,7 +87,7 @@ Logs rotate at 512 KB in `%LOCALAPPDATA%\GpuVramHealthMonitor\logs\watchdog.log`
 Run the syntax check, pure-ASCII check, and unit tests on both Windows PowerShell 5.1 and PowerShell 7:
 
 ```powershell
-Set-Location "<path-to>\GPU-VRAM-Health-Monitor"
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Run-Tests.ps1
 pwsh -NoProfile -File .\tools\Run-Tests.ps1
 ```

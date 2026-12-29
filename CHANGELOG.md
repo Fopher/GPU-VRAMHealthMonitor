@@ -2,7 +2,7 @@
 
 ## 1.0.0 - 2026-12-28
 
-Initial public release of GPU VRAM Health Monitor.
+Initial public release of GPU-VRAM Health Monitor.
 
 ### Added
 - Dark WinForms desktop panel (`GpuVramHealth.ps1`) with system tray icon, single-instance guard, optional auto-refresh, diagnostic report copy, and safe PID-verified process termination.

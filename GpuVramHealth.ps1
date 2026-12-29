@@ -121,7 +121,7 @@ $colNeutral = [System.Drawing.Color]::FromArgb(46, 52, 64)
 $colAmber = [System.Drawing.Color]::FromArgb(180, 83, 9)
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'GPU VRAM Health Monitor'
+$form.Text = 'GPU-VRAM Health Monitor'
 $form.ClientSize = New-Object System.Drawing.Size(764, 502)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedDialog'
@@ -224,7 +224,7 @@ $form.Controls.AddRange(@(
 ))
 
 $trayMenu = New-Object System.Windows.Forms.ContextMenuStrip
-$miOpen = New-Object System.Windows.Forms.ToolStripMenuItem('Open GPU VRAM Health Monitor')
+$miOpen = New-Object System.Windows.Forms.ToolStripMenuItem('Open GPU-VRAM Health Monitor')
 $miOpen.Font = New-Object System.Drawing.Font($miOpen.Font, [System.Drawing.FontStyle]::Bold)
 $miRefresh = New-Object System.Windows.Forms.ToolStripMenuItem('Refresh Now')
 $miSep1 = New-Object System.Windows.Forms.ToolStripSeparator
@@ -238,13 +238,13 @@ $miExit = New-Object System.Windows.Forms.ToolStripMenuItem('Exit')
 
 $trayIcon = New-Object System.Windows.Forms.NotifyIcon
 $trayIcon.Icon = $trayIcons['ok']
-$trayIcon.Text = 'GPU VRAM Health Monitor'
+$trayIcon.Text = 'GPU-VRAM Health Monitor'
 $trayIcon.ContextMenuStrip = $trayMenu
 $trayIcon.Visible = (-not $isCapture)
 
 function Set-GvhTrayTooltip {
     param([string]$Text)
-    if ([string]::IsNullOrEmpty($Text)) { $Text = 'GPU VRAM Health Monitor' }
+    if ([string]::IsNullOrEmpty($Text)) { $Text = 'GPU-VRAM Health Monitor' }
     if ($Text.Length -gt 63) { $Text = $Text.Substring(0, 60) + '...' }
     $trayIcon.Text = $Text
 }
@@ -312,7 +312,7 @@ $refreshUi = {
         if ($null -ne $snap.UsedMiB -and $null -ne $snap.TotalMiB -and $snap.TotalMiB -gt 0) {
             Set-GvhTrayTooltip ('VRAM {0}/{1} MiB ({2}%) | {3}' -f $snap.UsedMiB, $snap.TotalMiB, $snap.UsedPct, $alertState)
         } else {
-            Set-GvhTrayTooltip 'GPU VRAM Health Monitor'
+            Set-GvhTrayTooltip 'GPU-VRAM Health Monitor'
         }
 
         if ($form.Visible) {
@@ -376,7 +376,7 @@ $togglePauseAction = {
     try {
         $script:Config = Save-GvhConfig -Config $updated -ConfigPath $script:ConfigFile
     } catch {
-        [System.Windows.Forms.MessageBox]::Show(('Could not save pause state: ' + $_.Exception.Message), 'GPU VRAM Health Monitor', 'OK', 'Error') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show(('Could not save pause state: ' + $_.Exception.Message), 'GPU-VRAM Health Monitor', 'OK', 'Error') | Out-Null
     }
     & $refreshUi
 }
@@ -403,7 +403,7 @@ $btnSettings.Add_Click($openSettingsAction)
 
 $btnKill.Add_Click({
     if ($list.SelectedItems.Count -eq 0) {
-        [System.Windows.Forms.MessageBox]::Show('Select an app in the list first.', 'GPU VRAM Health Monitor', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show('Select an app in the list first.', 'GPU-VRAM Health Monitor', 'OK', 'Information') | Out-Null
         return
     }
     $row = $list.SelectedItems[0].Tag
@@ -432,7 +432,7 @@ $btnKill.Add_Click({
         Stop-Process -Id $row.Pid -Force -ErrorAction Stop
         Start-Sleep -Milliseconds 1200
     } catch {
-        [System.Windows.Forms.MessageBox]::Show(('Could not end process: ' + $_.Exception.Message), 'GPU VRAM Health Monitor', 'OK', 'Error') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show(('Could not end process: ' + $_.Exception.Message), 'GPU-VRAM Health Monitor', 'OK', 'Error') | Out-Null
     }
     & $refreshUi
 })

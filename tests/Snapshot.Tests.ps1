@@ -90,7 +90,7 @@ Describe 'Process Classification and WDDM Anomaly Detection' {
         Assert-Equal 'ok' $snap.AlertLevel
         Assert-True (@($snap.Processes).Count -ge 5)
         $report = Format-GvhTextReport -Snap $snap -Config (Get-GvhDefaultConfig)
-        Assert-Contains $report 'GPU VRAM Health Snapshot'
+        Assert-Contains $report 'GPU-VRAM Health Snapshot'
         Assert-Contains $report 'ollama_llama_server'
     }
 }
