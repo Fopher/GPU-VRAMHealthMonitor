@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run checks and tests (Windows PowerShell 5.1)
+        shell: cmd
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\Run-Tests.ps1
+
+      - name: Run checks and tests (PowerShell 7)
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Run-Tests.ps1

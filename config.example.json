@@ -1,0 +1,39 @@
+{
+  "gpuIndex": 0,
+  "warnUsedPercent": 85,
+  "criticalUsedPercent": 92,
+  "minFreeMiBWarning": 1536,
+  "minProcessDisplayMiB": 50,
+  "refreshIntervalSeconds": 3,
+  "watchdogCooldownMinutes": 30,
+  "alertsPaused": false,
+  "protectedProcesses": [
+    "dwm",
+    "csrss",
+    "wininit",
+    "winlogon",
+    "lsass",
+    "services",
+    "smss",
+    "explorer",
+    "system",
+    "idle",
+    "svchost",
+    "audiodg",
+    "fontdrvhost",
+    "sihost",
+    "taskhostw",
+    "ctfmon",
+    "runtimebroker"
+  ],
+  "aiProcesses": [
+    "ollama",
+    "ollama_llama_server",
+    "llama-server",
+    "lm studio",
+    "koboldcpp",
+    "comfyui"
+  ],
+  "quietApps": [],
+  "autoResetRules": []
+}
