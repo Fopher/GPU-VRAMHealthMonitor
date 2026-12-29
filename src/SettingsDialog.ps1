@@ -1,4 +1,4 @@
-# SettingsDialog.ps1 - dark WinForms settings editor for GPU-VRAM Health Monitor.
+# SettingsDialog.ps1 - dark WinForms settings editor for GPU VRAM Health Monitor.
 # Compatible with Windows PowerShell 5.1 and PowerShell 7+. Pure ASCII.
 
 function Show-GvhSettingsDialog {
@@ -18,7 +18,7 @@ function Show-GvhSettingsDialog {
     $colNeutral = [System.Drawing.Color]::FromArgb(46, 52, 64)
 
     $dlg = New-Object System.Windows.Forms.Form
-    $dlg.Text = 'Settings - GPU-VRAM Health Monitor'
+    $dlg.Text = 'Settings - GPU VRAM Health Monitor'
     $dlg.Size = New-Object System.Drawing.Size(560, 540)
     $dlg.StartPosition = 'CenterParent'
     $dlg.FormBorderStyle = 'FixedDialog'

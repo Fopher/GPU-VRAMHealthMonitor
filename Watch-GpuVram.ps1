@@ -31,7 +31,7 @@ $stateFile = Join-Path $dataDir 'watchdog-state.json'
 $cfg = Read-GvhConfig -ConfigPath $cfgFile
 
 if ($TestToast) {
-    $ok = Send-GvhToast -Title 'GPU-VRAM Health Monitor Test' -Body 'Toast notifications are working.' -DryRun:$DryRun
+    $ok = Send-GvhToast -Title 'GPU VRAM Health Monitor Test' -Body 'Toast notifications are working.' -DryRun:$DryRun
     Write-Output ('TestToast sent: ' + $ok)
     exit 0
 }
@@ -70,7 +70,7 @@ if (-not $cfg.alertsPaused -and (-not $snap.IsQuiet) -and (@($snap.AutoResetCand
     }
 
     if ($reaped.Count -gt 0) {
-        [void](Send-GvhToast -Title 'GPU-VRAM Health: Auto-Reset' -Body ('Reset ' + ($reaped -join '; ') + '.') -DryRun:$DryRun)
+        [void](Send-GvhToast -Title 'GPU VRAM Health: Auto-Reset' -Body ('Reset ' + ($reaped -join '; ') + '.') -DryRun:$DryRun)
         $state['last_reap_time'] = $nowStr
         $state['last_reap_detail'] = ($reaped -join '; ')
         if (-not $DryRun) {
@@ -99,7 +99,7 @@ if ((-not $cfg.alertsPaused) -and (-not $snap.IsQuiet) -and (-not [string]::IsNu
     $prevEpoch = [int64]$state['last_alert_epoch']
     if (Test-GvhShouldSendAlert -AlertKey $snap.AlertKey -PrevAlertKey $prevKey -PrevAlertEpoch $prevEpoch -NowEpoch $nowEpoch -CooldownMinutes $cfg.watchdogCooldownMinutes) {
         Write-GvhWatchLog -Message ('ALERT [' + $status + '] ' + $snap.AlertText) -LogFile $logFile -DryRun:$DryRun
-        $title = if ($status -eq 'critical') { 'GPU-VRAM Health: Critical' } else { 'GPU-VRAM Health: Warning' }
+        $title = if ($status -eq 'critical') { 'GPU VRAM Health: Critical' } else { 'GPU VRAM Health: Warning' }
         [void](Send-GvhToast -Title $title -Body $snap.AlertText -DryRun:$DryRun)
         $state['last_alert_epoch'] = $nowEpoch
         $state['last_alert_key'] = $snap.AlertKey

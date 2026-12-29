@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 
 $taskName = $script:GvhDefaultTaskName
 $desktopDir = [Environment]::GetFolderPath('Desktop')
-$shortcutPath = Join-Path $desktopDir 'GPU-VRAM Health Monitor.lnk'
+$shortcutPath = Join-Path $desktopDir 'GPU VRAM Health Monitor.lnk'
 $guiLauncher = Join-Path $PSScriptRoot 'Run-GpuVramHealthHidden.vbs'
 $watchLauncher = Join-Path $PSScriptRoot 'Run-WatchGpuVramHidden.vbs'
 $guiScript = Join-Path $PSScriptRoot 'GpuVramHealth.ps1'
@@ -56,7 +56,7 @@ if ($CreateShortcut) {
     $sc.TargetPath = $wscriptExe
     $sc.Arguments = ('//B //Nologo "{0}"' -f $guiLauncher)
     $sc.WorkingDirectory = $PSScriptRoot
-    $sc.Description = 'Launch GPU-VRAM Health Monitor'
+    $sc.Description = 'Launch GPU VRAM Health Monitor'
     $sc.Save()
     Write-Output ('Created Desktop shortcut: ' + $shortcutPath)
 }

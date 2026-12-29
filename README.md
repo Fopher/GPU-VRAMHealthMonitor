@@ -1,8 +1,8 @@
-# GPU-VRAM Health Monitor
+# GPU VRAM Health Monitor
 
 Lightweight Windows GPU VRAM monitor, per-process usage viewer, and optional background alert watchdog built with native PowerShell and WinForms. Zero external dependencies.
 
-![GPU-VRAM Health Monitor demo screenshot](docs/screenshot.png)
+![GPU VRAM Health Monitor demo screenshot](docs/screenshot.png)
 
 ## Features
 

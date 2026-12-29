@@ -1,5 +1,5 @@
 # Core.ps1 - pure data, config, GPU provider, anomaly detection, and alert helpers
-# for GPU-VRAM Health Monitor.
+# for GPU VRAM Health Monitor.
 #
 # Compatible with Windows PowerShell 5.1 and PowerShell 7+. Pure ASCII.
 
@@ -885,7 +885,7 @@ function Format-GvhTextReport {
         $Config = $null
     )
     $lines = @()
-    $lines += ('GPU-VRAM Health Snapshot (' + $Snap.Timestamp + ')')
+    $lines += ('GPU VRAM Health Snapshot (' + $Snap.Timestamp + ')')
     $vitals = @()
     if ($null -ne $Snap.TempC) { $vitals += ('Temp ' + $Snap.TempC + 'C') }
     if ($null -ne $Snap.PowerW) { $vitals += ('Power ' + $Snap.PowerW + 'W') }
