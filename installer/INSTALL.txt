@@ -1,0 +1,14 @@
+GPU-VRAM Health Monitor - setup instructions
+
+1. Extract this ZIP to any folder on your PC.
+2. Double-click installer\Install-GpuVramHealthHidden.vbs.
+   Windows may show a security prompt for scripts from a downloaded ZIP.
+   Choose Run only if you obtained the ZIP from the official repository.
+3. The setup wizard explains each choice and installs to your user account.
+   No administrator password is required.
+
+To uninstall later, open the Start Menu folder "GPU-VRAM Health Monitor"
+and run "Uninstall GPU-VRAM Health Monitor", or double-click
+installer\Uninstall-GpuVramHealthHidden.vbs inside the installed folder.
+
+Source code and support: https://github.com/Fopher/GPU-VRAMHealthMonitor

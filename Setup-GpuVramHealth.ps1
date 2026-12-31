@@ -23,6 +23,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 . (Join-Path $PSScriptRoot 'src\Core.ps1')
+# Shortcut and scheduled-task logic lives in InstallerCore.ps1 so this helper and the
+# GUI installer can never drift apart. Dot-sourcing is side-effect free.
+. (Join-Path $PSScriptRoot 'installer\InstallerCore.ps1')
 
 $taskName = $script:GvhDefaultTaskName
 $desktopDir = [Environment]::GetFolderPath('Desktop')
@@ -50,14 +53,8 @@ if ($CreateShortcut) {
     if (-not (Test-Path -LiteralPath $guiLauncher)) {
         throw ('GUI launcher not found: ' + $guiLauncher)
     }
-    $wscriptExe = Join-Path $env:SystemRoot 'System32\wscript.exe'
-    $shell = New-Object -ComObject WScript.Shell
-    $sc = $shell.CreateShortcut($shortcutPath)
-    $sc.TargetPath = $wscriptExe
-    $sc.Arguments = ('//B //Nologo "{0}"' -f $guiLauncher)
-    $sc.WorkingDirectory = $PSScriptRoot
-    $sc.Description = 'Launch GPU-VRAM Health Monitor'
-    $sc.Save()
+    $wscriptExe = Get-GvhWScriptPath
+    New-GvhShortcutFile -Path $shortcutPath -TargetPath $wscriptExe -Arguments ('//B //Nologo "{0}"' -f $guiLauncher) -WorkingDirectory $PSScriptRoot -Description 'Launch GPU-VRAM Health Monitor'
     Write-Output ('Created Desktop shortcut: ' + $shortcutPath)
 }
 
@@ -74,36 +71,14 @@ if ($InstallWatchdog) {
     if (-not (Test-Path -LiteralPath $watchScript)) {
         throw ('Watch script not found: ' + $watchScript)
     }
-    if (-not (Test-Path -LiteralPath $watchLauncher)) {
-        throw ('Watchdog launcher not found: ' + $watchLauncher)
-    }
-    if ($IntervalMinutes -lt 1 -or $IntervalMinutes -gt 60) {
-        throw ('IntervalMinutes must be between 1 and 60 (got ' + $IntervalMinutes + ')')
-    }
-    $wscriptExe = Join-Path $env:SystemRoot 'System32\wscript.exe'
-    $argLine = ('//B //Nologo "{0}"' -f $watchLauncher)
-    $action = New-ScheduledTaskAction -Execute $wscriptExe -Argument $argLine
-    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) -RepetitionDuration (New-TimeSpan -Days 3650)
-    $userId = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-    $principal = New-ScheduledTaskPrincipal -UserId $userId -LogonType Interactive -RunLevel Limited
-    $settings = New-ScheduledTaskSettingsSet `
-        -AllowStartIfOnBatteries `
-        -DontStopIfGoingOnBatteries `
-        -StartWhenAvailable `
-        -MultipleInstances IgnoreNew `
-        -Priority 4 `
-        -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
-    $desc = ('Checks GPU VRAM usage every {0}m and alerts before VRAM exhaustion (alert-only by default).' -f $IntervalMinutes)
-    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description $desc -Force | Out-Null
-    $verified = Get-ScheduledTask -TaskName $taskName
-    $info = Get-ScheduledTaskInfo -TaskName $taskName
-    Write-Output ('Installed scheduled task: ' + $taskName + ' (State=' + $verified.State + ', Interval=' + $IntervalMinutes + 'm, User=' + $userId + ', NextRun=' + $info.NextRunTime + ')')
+    # Interval validation, task construction, and registration live in InstallerCore
+    # (Install-GvhWatchdogTask checks the launcher exists before registering).
+    $installed = Install-GvhWatchdogTask -WatchLauncher $watchLauncher -IntervalMinutes $IntervalMinutes -TaskName $taskName
+    Write-Output ('Installed scheduled task: ' + $installed.TaskName + ' (State=' + $installed.State + ', Interval=' + $installed.IntervalMinutes + 'm, User=' + $installed.User + ', NextRun=' + $installed.NextRun + ')')
 }
 
 if ($UninstallWatchdog) {
-    $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
-    if ($null -ne $existing) {
-        Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
+    if (Uninstall-GvhWatchdogTask -TaskName $taskName) {
         Write-Output ('Removed scheduled task: ' + $taskName)
     } else {
         Write-Output ('Scheduled task not installed: ' + $taskName)

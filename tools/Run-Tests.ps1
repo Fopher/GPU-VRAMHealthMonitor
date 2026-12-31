@@ -11,8 +11,13 @@ $ErrorActionPreference = 'Stop'
 Write-Output ('PowerShell version: ' + $PSVersionTable.PSVersion.ToString())
 $staticErrors = 0
 
+# Build output (dist\) is excluded from scans so a previous build never pollutes the
+# syntax or ASCII checks. The exclusion is anchored to the repo-root dist\ folder only,
+# so real source files anywhere else stay visible to the scanners.
+$distPattern = [regex]::Escape((Join-Path $RepoRoot 'dist')) + '\\'
+
 # 1. PowerShell syntax check across all .ps1 and .psm1 files.
-$psFiles = @(Get-ChildItem -Path $RepoRoot -Recurse -File -Include '*.ps1', '*.psm1' | Where-Object { $_.FullName -notmatch '\\\.git\\' })
+$psFiles = @(Get-ChildItem -Path $RepoRoot -Recurse -File -Include '*.ps1', '*.psm1' | Where-Object { $_.FullName -notmatch '\\\.git\\' -and $_.FullName -notmatch $distPattern })
 foreach ($f in $psFiles) {
     $tokens = $null
     $errors = $null
@@ -27,7 +32,7 @@ foreach ($f in $psFiles) {
 Write-Output ('Syntax check scanned ' + $psFiles.Count + ' script file(s).')
 
 # 2. Pure-ASCII check across scripts, configs, and workflow files.
-$asciiFiles = @(Get-ChildItem -Path $RepoRoot -Recurse -File -Include '*.ps1', '*.psm1', '*.vbs', '*.json', '*.yml', '*.yaml' | Where-Object { $_.FullName -notmatch '\\\.git\\' })
+$asciiFiles = @(Get-ChildItem -Path $RepoRoot -Recurse -File -Include '*.ps1', '*.psm1', '*.vbs', '*.json', '*.yml', '*.yaml', '*.txt' | Where-Object { $_.FullName -notmatch '\\\.git\\' -and $_.FullName -notmatch $distPattern })
 foreach ($f in $asciiFiles) {
     $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
     $badIdx = -1

@@ -22,7 +22,18 @@ Lightweight Windows GPU VRAM monitor, per-process usage viewer, and optional bac
 
 ## Quick Start
 
-Run the GUI directly without installing anything:
+### Installer (recommended)
+
+1. Download the latest setup ZIP from the [Releases](https://github.com/Fopher/GPU-VRAMHealthMonitor/releases) page, or build it yourself (see [Building the installer ZIP](#building-the-installer-zip)).
+2. Extract the ZIP to any folder on your PC.
+3. Double-click `installer\Install-GpuVramHealthHidden.vbs`. If Windows shows a security prompt for a downloaded script, choose Run only if you obtained the ZIP from the official repository.
+4. The setup wizard explains each choice, installs to your user account, and needs no administrator password. Defaults: Desktop shortcut, Start Menu entry, and 5-minute background checks are on; auto-start of the monitor at sign-in is off.
+
+To uninstall later, open the Start Menu folder "GPU-VRAM Health Monitor" and run "Uninstall GPU-VRAM Health Monitor". Settings and logs are kept unless you choose to delete them.
+
+### Run without installing (fallback)
+
+Run the GUI directly from a repository checkout:
 
 ```powershell
 Set-Location "<path-to>\GPU-VRAMHealthMonitor"
@@ -43,9 +54,9 @@ Set-Location "<path-to>\GPU-VRAMHealthMonitor"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\GpuVramHealth.ps1 -DemoMode
 ```
 
-## Optional Setup (Shortcut and 5-Minute Watchdog)
+## Repository Setup Helper (Shortcut and 5-Minute Watchdog)
 
-Use `Setup-GpuVramHealth.ps1` to create a hidden-console Desktop shortcut and register the optional 5-minute watchdog task (`GpuVramHealthMonitor-Watchdog`):
+`Setup-GpuVramHealth.ps1` is a repository-side helper for developers. It creates a hidden-console Desktop shortcut and registers the optional 5-minute watchdog task (`GpuVramHealthMonitor-Watchdog`) without copying any files:
 
 ```powershell
 Set-Location "<path-to>\GPU-VRAMHealthMonitor"
@@ -60,6 +71,17 @@ Other setup flags:
 - `-IntervalMinutes <1-60>`: customize watchdog cadence (default `5`)
 - `-Verify`: run GUI and watchdog dry-runs
 - `-UninstallAll`: remove both the Desktop shortcut and the scheduled task
+
+## Building the Installer ZIP
+
+Build the clean setup ZIP with the repeatable build script. It runs the test suite first, refuses to ship unexpected or missing runtime files, verifies every archive entry against the payload allowlist, and prints the SHA-256 hash:
+
+```powershell
+Set-Location "<path-to>\GPU-VRAMHealthMonitor"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Build-InstallerZip.ps1 -Version 1.1.0
+```
+
+The ZIP is written to `dist\GPU-VRAMHealthMonitor-<version>-Setup.zip` and contains the runtime files, the `INSTALL.txt` guide at the root, and both hidden launchers.
 
 ## Configuration
 
