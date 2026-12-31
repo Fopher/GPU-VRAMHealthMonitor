@@ -1,7 +1,7 @@
 # Build-InstallerZip.ps1 - builds the clean setup ZIP for the public repository.
 #
 # Usage examples:
-#   powershell -ExecutionPolicy Bypass -File .\tools\Build-InstallerZip.ps1 -Version 1.1.0
+#   powershell -ExecutionPolicy Bypass -File .\tools\Build-InstallerZip.ps1 -Version 1.0.0
 #
 # Steps: clean the output folder, run the test suite (abort on failure), fail on
 # unexpected or missing runtime files, stage the payload allowlist plus INSTALL.txt

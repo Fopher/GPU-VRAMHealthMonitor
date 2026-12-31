@@ -78,7 +78,7 @@ Build the clean setup ZIP with the repeatable build script. It runs the test sui
 
 ```powershell
 Set-Location "<path-to>\GPU-VRAMHealthMonitor"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Build-InstallerZip.ps1 -Version 1.1.0
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Build-InstallerZip.ps1 -Version 1.0.0
 ```
 
 The ZIP is written to `dist\GPU-VRAMHealthMonitor-<version>-Setup.zip` and contains the runtime files, the `INSTALL.txt` guide at the root, and both hidden launchers.

@@ -15,7 +15,7 @@ if (-not (Get-Command -Name 'Get-GvhDefaultConfig' -ErrorAction SilentlyContinue
     . (Join-Path $PSScriptRoot '..\src\Core.ps1')
 }
 
-$script:GvhInstallerVersion = '1.1.0'
+$script:GvhInstallerVersion = '1.0.0'
 $script:GvhManifestSchemaVersion = 1
 $script:GvhInstallManifestName = 'install.json'
 

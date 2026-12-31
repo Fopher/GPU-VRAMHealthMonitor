@@ -755,7 +755,7 @@ Describe 'Install Engine' {
             Set-Content -LiteralPath (Join-Path $target2 'GpuVramHealth.ps1') -Value '# old' -Encoding ASCII
             Set-Content -LiteralPath (Join-Path $target2 'src\Core.ps1') -Value '# old core' -Encoding ASCII
             Set-Content -LiteralPath (Join-Path $target2 'keep-me.txt') -Value 'user content' -Encoding ASCII
-            $manifest = New-GvhInstallManifest -InstallDir $target2 -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.1.0'
+            $manifest = New-GvhInstallManifest -InstallDir $target2 -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.0.0'
             Write-GvhInstallManifest -Manifest $manifest -ManifestPath (Join-Path $dataDir2 'install.json')
             $res2 = Install-GvhFromSource -SourceRoot $src -TargetDir $target2 -DesktopShortcut $false -StartMenu $false -BackgroundChecks $true -AutoStart $false -DataDir $dataDir2 -DesktopDir $desktopDir2 -ProgramsDir $programsDir2 -StartupDir $startupDir2 -SimulateCopyFailure
             Assert-True $res2.IsUpgrade 'the pre-existing install must be detected as an upgrade'
@@ -802,7 +802,7 @@ Describe 'Install Engine' {
             New-Item -ItemType Directory -Force -Path $target2, (Join-Path $target2 'src'), $dataDir2, $desktopDir2, $programsDir2, $startupDir2 | Out-Null
             Set-Content -LiteralPath (Join-Path $target2 'GpuVramHealth.ps1') -Value '# old' -Encoding ASCII
             Set-Content -LiteralPath (Join-Path $target2 'src\Core.ps1') -Value '# old core' -Encoding ASCII
-            $manifest = New-GvhInstallManifest -InstallDir $target2 -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.1.0'
+            $manifest = New-GvhInstallManifest -InstallDir $target2 -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.0.0'
             Write-GvhInstallManifest -Manifest $manifest -ManifestPath (Join-Path $dataDir2 'install.json')
             $paths2 = Get-GvhShortcutPaths -InstallDir $target2 -DesktopDir $desktopDir2 -ProgramsDir $programsDir2 -StartupDir $startupDir2
             $wscript = Get-GvhWScriptPath
@@ -904,7 +904,7 @@ Describe 'Uninstall Engine' {
         New-Item -ItemType Directory -Force -Path (Join-Path $dataDir 'logs') | Out-Null
         Set-Content -LiteralPath (Join-Path $dataDir 'logs\watch.log') -Value 'x' -Encoding ASCII
         $manifestPath = Get-GvhManifestPath -DataDir $dataDir
-        $manifest = New-GvhInstallManifest -InstallDir $installDir -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.1.0'
+        $manifest = New-GvhInstallManifest -InstallDir $installDir -DesktopShortcut $true -StartMenu $true -WatchdogEnabled $true -WatchdogIntervalMinutes 5 -AutoStart $false -Version '1.0.0'
         Write-GvhInstallManifest -Manifest $manifest -ManifestPath $manifestPath
         $wscript = Get-GvhWScriptPath
         $paths = Get-GvhShortcutPaths -InstallDir $installDir -DesktopDir $desktopDir -ProgramsDir $programsDir -StartupDir $startupDir
